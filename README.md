@@ -293,6 +293,9 @@ All of these are versioned starting values, defined in `packages/shared/src`.
 
 ## 10. Known gaps and next steps
 
+Planned features (public website, league admin, crowd-funded season fees, bonus payouts, event photos) are in [ROADMAP.md](ROADMAP.md).
+
+
 - The BagRally wordmark uses system fonts in each skin's style. For exact catalog typography, add licensed font files with `expo-font` and set `display` in `skins.ts`.
 - Some decorative touches from the catalog are approximated with solid colors: the Pro Tour gold-flare backgrounds, Court Blueprint's grid, and Sunset Social's gradients. `expo-linear-gradient` can add them per skin.
 - The account screen doesn't yet have a "Report" button for matches and profiles. The API endpoint exists.
