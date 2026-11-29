@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.expo/
+apps/mobile/ios/
+apps/mobile/android/
+*.log
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision

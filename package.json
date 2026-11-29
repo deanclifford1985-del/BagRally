@@ -1,0 +1,25 @@
+{
+  "name": "bagrally",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "npm run test -w @bagrally/shared && npm run test -w @bagrally/server && npm run check:skins",
+    "test:rules": "npm run test -w @bagrally/shared",
+    "test:api": "npm run test -w @bagrally/server",
+    "typecheck": "npm run typecheck -w @bagrally/shared && npm run typecheck -w @bagrally/server && npm run typecheck -w @bagrally/mobile",
+    "server:dev": "npm run dev -w @bagrally/server",
+    "server:build": "npm run build -w @bagrally/server",
+    "server:start": "npm run start -w @bagrally/server",
+    "db:migrate": "npm run migrate -w @bagrally/server",
+    "db:seed": "npm run seed -w @bagrally/server",
+    "ratings:recalc": "npm run recalc -w @bagrally/server",
+    "check:skins": "tsx apps/mobile/scripts/check-contrast.ts"
+  },
+  "overrides": {
+    "react": "19.3.0"
+  }
+}
