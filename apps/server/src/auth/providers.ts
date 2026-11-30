@@ -31,7 +31,7 @@ export const sha256Hex = (s: string) => crypto.createHash('sha256').update(s).di
 
 export interface VerifyOptions {
   keys: ProviderKeys;
-  appleAudience: string;
+  appleAudience: string | string[];
   googleAudiences: string[];
 }
 

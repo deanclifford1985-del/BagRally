@@ -15,7 +15,7 @@ export function createApp(db: Db, verify?: Partial<VerifyOptions>) {
 
   const v: VerifyOptions = {
     keys: verify?.keys ?? remoteKeys(),
-    appleAudience: verify?.appleAudience ?? env.appleBundleId,
+    appleAudience: verify?.appleAudience ?? env.appleBundleIds,
     googleAudiences: verify?.googleAudiences ?? env.googleClientIds,
   };
 

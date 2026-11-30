@@ -102,7 +102,7 @@ beforeAll(async () => {
   googleKey = g.privateKey;
   const apple = createLocalJWKSet({ keys: [{ ...(await exportJWK(a.publicKey)), kid: 'apple1', alg: 'RS256' }] });
   const google = createLocalJWKSet({ keys: [{ ...(await exportJWK(g.publicKey)), kid: 'google1', alg: 'RS256' }] });
-  app = createApp(db, { keys: { apple, google }, appleAudience: BUNDLE, googleAudiences: [GOOGLE_AUD] });
+  app = createApp(db, { keys: { apple, google }, appleAudience: [BUNDLE, 'app.replit.bagrallymobile'], googleAudiences: [GOOGLE_AUD] });
 });
 afterAll(async () => db.end());
 
@@ -125,6 +125,15 @@ describe('auth', () => {
     const again = await request(app).post('/auth/signin').send({ provider: 'apple', idToken: await appleToken('apple-sub-1', nonce), nonce });
     expect(again.body.isNew).toBe(false);
     expect(again.body.me.profile_id).toBe(good.body.me.profile_id); // same provider+subject → same account
+  });
+
+  it('accepts the Replit-built iPhone app bundle ID as an audience', async () => {
+    const t = await new SignJWT({ nonce: sha('mobile-nonce-1') })
+      .setProtectedHeader({ alg: 'RS256', kid: 'apple1' })
+      .setIssuer('https://appleid.apple.com').setAudience('app.replit.bagrallymobile').setSubject('mobile-sub').setIssuedAt().setExpirationTime('5m')
+      .sign(appleKey);
+    const r = await request(app).post('/auth/signin').send({ provider: 'apple', idToken: t, nonce: 'mobile-nonce-1' });
+    expect(r.status).toBe(200);
   });
 
   it('rejects tokens for the wrong audience', async () => {

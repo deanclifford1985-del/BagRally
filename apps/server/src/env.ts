@@ -4,7 +4,10 @@ export const env = {
   databaseUrl: process.env.DATABASE_URL ?? '',
   nodeEnv: process.env.NODE_ENV ?? 'development',
   /** iOS bundle identifier = Sign in with Apple audience. */
-  appleBundleId: process.env.APPLE_BUNDLE_ID ?? 'com.bagrally.app',
+  appleBundleId: process.env.APPLE_BUNDLE_ID ?? 'app.replit.bagrallymobile',
+  /** Every iOS bundle ID allowed to sign in with Apple (comma-separated APPLE_BUNDLE_IDS). */
+  appleBundleIds: (process.env.APPLE_BUNDLE_IDS ?? process.env.APPLE_BUNDLE_ID ?? 'app.replit.bagrallymobile,com.bagrally.app')
+    .split(',').map((s) => s.trim()).filter(Boolean),
   /** Optional: enables Apple token revocation on account deletion. */
   appleTeamId: process.env.APPLE_TEAM_ID ?? '',
   appleKeyId: process.env.APPLE_KEY_ID ?? '',
