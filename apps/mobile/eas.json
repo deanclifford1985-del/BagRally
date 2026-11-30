@@ -5,15 +5,15 @@
       "developmentClient": true,
       "distribution": "internal",
       "ios": { "simulator": false },
-      "env": { "EXPO_PUBLIC_API_URL": "https://YOUR-REPLIT-DEPLOYMENT.replit.app" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://bag-rally.replit.app" }
     },
     "preview": {
       "distribution": "internal",
-      "env": { "EXPO_PUBLIC_API_URL": "https://YOUR-REPLIT-DEPLOYMENT.replit.app" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://bag-rally.replit.app" }
     },
     "production": {
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_API_URL": "https://YOUR-REPLIT-DEPLOYMENT.replit.app" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://bag-rally.replit.app" }
     }
   },
   "submit": {
